@@ -92,6 +92,7 @@ const GoalForm = ({ goal, onSave, closeDialog }: { goal?: Goal, onSave: (goal: G
 export function GoalSetter() {
     const [goals, setGoals] = useState(MOCK_GOALS);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [editingGoal, setEditingGoal] = useState<Goal | undefined>(undefined);
 
     const handleSave = (goal: Goal) => {
         const index = goals.findIndex(g => g.id === goal.id);
@@ -103,50 +104,62 @@ export function GoalSetter() {
             setGoals([...goals, goal]);
         }
     };
+
+    const openEditDialog = (goal: Goal) => {
+      setEditingGoal(goal);
+      setIsDialogOpen(true);
+    }
+
+    const openNewDialog = () => {
+      setEditingGoal(undefined);
+      setIsDialogOpen(true);
+    }
     
     return (
-        <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
-                <div>
-                    <CardTitle>Team Goals</CardTitle>
-                    <CardDescription>All active weekly goals for the sales team.</CardDescription>
-                </div>
-                <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-                    <DialogTrigger asChild>
-                        <Button>
-                            <PlusCircle className="mr-2 h-4 w-4" />
-                            New Goal
-                        </Button>
-                    </DialogTrigger>
-                    <DialogContent>
-                        <DialogHeader>
-                            <DialogTitle>Create New Goal</DialogTitle>
-                            <DialogDescription>Set a new weekly activity goal for a team member.</DialogDescription>
-                        </DialogHeader>
-                        <GoalForm onSave={handleSave} closeDialog={() => setIsDialogOpen(false)} />
-                    </DialogContent>
-                </Dialog>
-            </CardHeader>
-            <CardContent className="space-y-4">
-                {reps.map(rep => (
-                    <div key={rep.id}>
-                        <h3 className="text-lg font-semibold mb-2">{rep.name}</h3>
-                        <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
-                        {goals.filter(g => g.repId === rep.id).map(goal => (
-                            <div key={goal.id} className="p-4 border rounded-lg flex justify-between items-center bg-muted/50">
-                                <div>
-                                    <p className="font-medium">{goal.title}</p>
-                                    <p className="text-sm text-muted-foreground">Target: {goal.target}</p>
-                                </div>
-                                <Button variant="ghost" size="icon">
-                                    <Edit className="h-4 w-4" />
-                                </Button>
-                            </div>
-                        ))}
-                        </div>
+        <>
+            <Card>
+                <CardHeader className="flex flex-row items-center justify-between">
+                    <div>
+                        <CardTitle>Team Activity Goals</CardTitle>
+                        <CardDescription>All active weekly goals for the sales team.</CardDescription>
                     </div>
-                ))}
-            </CardContent>
-        </Card>
+                    <Button onClick={openNewDialog}>
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        New Goal
+                    </Button>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    {reps.map(rep => (
+                        <div key={rep.id}>
+                            <h3 className="text-lg font-semibold mb-2">{rep.name}</h3>
+                            <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
+                            {goals.filter(g => g.repId === rep.id).map(goal => (
+                                <div key={goal.id} className="p-4 border rounded-lg flex justify-between items-center bg-muted/50">
+                                    <div>
+                                        <p className="font-medium">{goal.title}</p>
+                                        <p className="text-sm text-muted-foreground">Target: {goal.target}</p>
+                                    </div>
+                                    <Button variant="ghost" size="icon" onClick={() => openEditDialog(goal)}>
+                                        <Edit className="h-4 w-4" />
+                                    </Button>
+                                </div>
+                            ))}
+                            </div>
+                        </div>
+                    ))}
+                </CardContent>
+            </Card>
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>{editingGoal ? 'Edit Goal' : 'Create New Goal'}</DialogTitle>
+                        <DialogDescription>
+                            {editingGoal ? 'Update the details for this weekly activity goal.' : 'Set a new weekly activity goal for a team member.'}
+                        </DialogDescription>
+                    </DialogHeader>
+                    <GoalForm goal={editingGoal} onSave={handleSave} closeDialog={() => setIsDialogOpen(false)} />
+                </DialogContent>
+            </Dialog>
+        </>
     );
 }
