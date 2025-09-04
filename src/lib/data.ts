@@ -9,54 +9,70 @@ export const MOCK_USERS: User[] = [
 ];
 
 export const MOCK_GOALS: Goal[] = [
-  // Alex's Goals
-  { id: 'goal-1', title: 'Discovery Calls', target: 10, current: 7, repId: 'user-2', streak: 3 },
-  { id: 'goal-2', title: 'Proposals Sent', target: 5, current: 5, repId: 'user-2', streak: 1 },
-  { id: 'goal-3', title: 'Prospecting Emails', target: 50, current: 45, repId: 'user-2', streak: 0 },
-  // Maria's Goals
-  { id: 'goal-4', title: 'Discovery Calls', target: 10, current: 12, repId: 'user-3', streak: 5 },
-  { id: 'goal-5', title: 'Proposals Sent', target: 5, current: 3, repId: 'user-3', streak: 4 },
-  { id: 'goal-6', title: 'Follow-ups', target: 20, current: 20, repId: 'user-3', streak: 2 },
-  // David's Goals
-  { id: 'goal-7', title: 'Discovery Calls', target: 10, current: 5, repId: 'user-4', streak: 0 },
-  { id: 'goal-8', title: 'Proposals Sent', target: 5, current: 1, repId: 'user-4', streak: 0 },
+  // Alex's Goals (Business Development)
+  { id: 'goal-1', title: 'Discovery Calls', target: 20, current: 15, repId: 'user-2', streak: 3 },
+  { id: 'goal-2', title: 'Prospecting Emails', target: 100, current: 85, repId: 'user-2', streak: 2 },
+  { id: 'goal-3', title: 'Qualified Opportunities', target: 5, current: 4, repId: 'user-2', streak: 1 },
+  // Maria's Goals (Sales)
+  { id: 'goal-4', title: 'Proposals Sent', target: 8, current: 6, repId: 'user-3', streak: 5 },
+  { id: 'goal-5', title: 'Follow-ups', target: 25, current: 25, repId: 'user-3', streak: 4 },
+  { id: 'goal-6', title: 'Deals Closed', target: 2, current: 1, repId: 'user-3', streak: 2 },
+  // David's Goals (Sales Support)
+  { id: 'goal-7', title: 'Quotations Prepared', target: 15, current: 12, repId: 'user-4', streak: 0 },
+  { id: 'goal-8', title: 'Technical Specs Verified', target: 15, current: 10, repId: 'user-4', streak: 0 },
 ];
 
 export const MOCK_PROJECTS: Project[] = [
-  // Alex's Projects
+  // Alex's Projects (Prospecting)
   {
     id: 'proj-1',
     repId: 'user-2',
-    name: 'Neptune WTP - Phase 2 Pumps',
+    name: 'Jupiter Manufacturing Expansion',
     status: 'On Track',
-    nextAction: 'Finalize pump specifications with vendor.',
-    nudge: "Let's get those specs locked in to keep the momentum!",
+    nextAction: 'Initial outreach to Plant Manager.',
+    nudge: "They're expanding their production line. A perfect time to connect!",
   },
   {
     id: 'proj-2',
     repId: 'user-2',
-    name: 'Springfield Water Main Upgrade',
-    status: 'At Risk',
-    nextAction: 'Confirm delivery date for custom fittings.',
-    nudge: 'The timeline is tight on this. A quick call can prevent a delay.',
+    name: 'Crestwood City Waterworks RFP',
+    status: 'On Track',
+    nextAction: 'Research their current pump systems.',
+    nudge: "Let's go into the discovery call armed with knowledge.",
   },
-  // Maria's Projects
+  // Maria's Projects (Closing)
   {
     id: 'proj-3',
     repId: 'user-3',
     name: 'Triton Industrial Valve Assembly Line',
-    status: 'On Track',
-    nextAction: 'Submit final drawings for client approval.',
-    nudge: 'The client is waiting. Let\'s get these drawings over the line!',
+    status: 'At Risk',
+    nextAction: 'Follow up on proposal. Address pricing concerns.',
+    nudge: 'They went quiet after the proposal. A quick call could re-engage them.',
   },
-  // David's Projects
   {
     id: 'proj-4',
+    repId: 'user-3',
+    name: 'Neptune WTP - Phase 2 Pumps',
+    status: 'On Track',
+    nextAction: 'Negotiate final terms and delivery schedule.',
+    nudge: "You're so close to the finish line on this one!",
+  },
+  // David's Projects (Support)
+  {
+    id: 'proj-5',
     repId: 'user-4',
     name: 'Aqua-Pure Filtration System Skid',
+    status: 'On Track',
+    nextAction: 'Finalize bill of materials for quotation.',
+    nudge: 'Maria needs this quote by EOD to keep the deal moving.',
+  },
+  {
+    id: 'proj-6',
+    repId: 'user-4',
+    name: 'Springfield Water Main Upgrade',
     status: 'Delayed',
-    nextAction: 'Source alternative membrane supplier.',
-    nudge: 'The current supplier is a roadblock. Time to pivot!',
+    nextAction: 'Source alternative for custom fittings, supplier unresponsive.',
+    nudge: 'The project is stalled. Finding a new supplier is top priority.',
   },
 ];
 
