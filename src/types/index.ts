@@ -20,7 +20,7 @@ export interface Goal {
 }
 
 export interface Badge {
-  id: string;
+  id:string;
   name: string;
   description: string;
   icon: LucideIcon;
@@ -32,4 +32,13 @@ export interface UserBadge {
   userId: string;
   badgeId: string;
   earnedOn: Date;
+}
+
+export interface Project {
+  id: string;
+  name: string;
+  repId: string;
+  status: 'On Track' | 'At Risk' | 'Delayed';
+  nextAction: string;
+  nudge: string;
 }

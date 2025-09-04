@@ -1,4 +1,4 @@
-import type { User, Goal, Badge, UserBadge } from '@/types';
+import type { User, Goal, Badge, UserBadge, Project } from '@/types';
 import { Award, Medal, Star, Trophy, Zap } from 'lucide-react';
 
 export const MOCK_USERS: User[] = [
@@ -21,6 +21,45 @@ export const MOCK_GOALS: Goal[] = [
   { id: 'goal-7', title: 'Discovery Calls', target: 10, current: 5, repId: 'user-4', streak: 0 },
   { id: 'goal-8', title: 'Proposals Sent', target: 5, current: 1, repId: 'user-4', streak: 0 },
 ];
+
+export const MOCK_PROJECTS: Project[] = [
+  // Alex's Projects
+  {
+    id: 'proj-1',
+    repId: 'user-2',
+    name: 'Neptune WTP - Phase 2 Pumps',
+    status: 'On Track',
+    nextAction: 'Finalize pump specifications with vendor.',
+    nudge: "Let's get those specs locked in to keep the momentum!",
+  },
+  {
+    id: 'proj-2',
+    repId: 'user-2',
+    name: 'Springfield Water Main Upgrade',
+    status: 'At Risk',
+    nextAction: 'Confirm delivery date for custom fittings.',
+    nudge: 'The timeline is tight on this. A quick call can prevent a delay.',
+  },
+  // Maria's Projects
+  {
+    id: 'proj-3',
+    repId: 'user-3',
+    name: 'Triton Industrial Valve Assembly Line',
+    status: 'On Track',
+    nextAction: 'Submit final drawings for client approval.',
+    nudge: 'The client is waiting. Let\'s get these drawings over the line!',
+  },
+  // David's Projects
+  {
+    id: 'proj-4',
+    repId: 'user-4',
+    name: 'Aqua-Pure Filtration System Skid',
+    status: 'Delayed',
+    nextAction: 'Source alternative membrane supplier.',
+    nudge: 'The current supplier is a roadblock. Time to pivot!',
+  },
+];
+
 
 export const MOCK_BADGES: Badge[] = [
     { id: 'badge-1', name: 'Call Starter', description: 'Make your first 10 discovery calls', icon: Zap, threshold: 10, goalType: 'Discovery Calls' },
