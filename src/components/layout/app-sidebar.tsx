@@ -14,7 +14,7 @@ import {
   SidebarMenuSubButton,
 } from '@/components/ui/sidebar';
 import {
-    LayoutDashboard, Users, Trophy, BarChart4, Settings, Rocket
+    LayoutDashboard, Users, Trophy, BarChart4, Settings, Rocket, Briefcase
 } from 'lucide-react';
 import { Button } from '../ui/button';
 
@@ -28,6 +28,7 @@ const managerNav = [
 
 const repNav = [
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+  { name: 'Projects', href: '/projects', icon: Briefcase },
   { name: 'Leaderboard', href: '/leaderboard', icon: Users },
 ];
 

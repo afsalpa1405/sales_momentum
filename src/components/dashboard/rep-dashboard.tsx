@@ -1,10 +1,9 @@
 'use client';
 
 import { useUser } from '@/hooks/use-user';
-import { MOCK_GOALS, MOCK_PROJECTS } from '@/lib/data';
+import { MOCK_GOALS } from '@/lib/data';
 import { GoalProgressCard } from './goal-progress-card';
 import { BadgesPanel } from './badges-panel';
-import { ProjectsPanel } from './projects-panel';
 import { Button } from '../ui/button';
 import { PlusCircle } from 'lucide-react';
 import {
@@ -21,7 +20,6 @@ import { BusinessDevelopmentDashboard } from './bd-dashboard';
 export function RepDashboard() {
   const { user } = useUser();
   const repGoals = user ? MOCK_GOALS.filter(g => g.repId === user.id) : [];
-  const repProjects = user ? MOCK_PROJECTS.filter(p => p.repId === user.id) : [];
 
   if (!user) {
     return null;
@@ -75,15 +73,6 @@ export function RepDashboard() {
           ))}
         </div>
       </div>
-
-      {repProjects.length > 0 && (
-        <div>
-            <h2 className="text-2xl font-semibold tracking-tight mb-4">
-                Live Projects
-            </h2>
-            <ProjectsPanel projects={repProjects} />
-        </div>
-      )}
 
       <div>
         <h2 className="text-2xl font-semibold tracking-tight mb-4">

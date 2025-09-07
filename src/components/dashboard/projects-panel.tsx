@@ -26,6 +26,16 @@ interface ProjectsPanelProps {
 }
 
 export function ProjectsPanel({ projects }: ProjectsPanelProps) {
+  if (projects.length === 0) {
+    return (
+      <Card>
+        <CardContent className="p-6 text-center text-muted-foreground">
+          You do not have any active projects.
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
     <Card>
       <CardContent className="p-0">
