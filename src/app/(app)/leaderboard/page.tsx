@@ -20,7 +20,7 @@ const badgeCategories = {
 
 function getUserId() {
     const cookieStore = cookies();
-    return cookieStore.get('userId')?.value || 'user-3'; // Default to Maria
+    return cookieStore.get('userId')?.value || 'user-3'; // Default to Sales Ninja
 }
 
 
@@ -38,7 +38,7 @@ export default function LeaderboardPage() {
     return (
         <div className="space-y-8">
              <div>
-                <h1 className="text-3xl font-bold tracking-tight">Rankings &amp; Recognition</h1>
+                <h1 className="text-3xl font-bold tracking-tight">Rankings & Recognition</h1>
                 <p className="text-muted-foreground">See who's leading the pack, celebrate achievements, and track your progression.</p>
             </div>
             <Card>

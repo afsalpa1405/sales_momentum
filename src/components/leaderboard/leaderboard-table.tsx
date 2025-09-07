@@ -29,6 +29,13 @@ const getInitials = (name: string) => {
       .join('');
 };
 
+const REP_TITLES: { [key: string]: string } = {
+    'user-2': 'Level 2: BD Professional',
+    'user-3': 'Level 2: Sales Professional',
+    'user-4': 'Level 2: Pre-Sales Pro',
+};
+
+
 const RankIcon = ({ rank }: { rank: number }) => {
     if (rank === 1) return <Crown className="h-6 w-6 text-amber-400 fill-amber-400" />;
     if (rank === 2) return <Medal className="h-6 w-6 text-slate-400 fill-slate-400" />;
@@ -64,7 +71,7 @@ export function LeaderboardTable({ repData, limit, currentUserId }: LeaderboardT
                                 </Avatar>
                                 <div>
                                     <span className="font-medium text-base">{rep.name}</span>
-                                    <p className="text-sm text-muted-foreground">Level 2: BD Professional</p>
+                                    <p className="text-sm text-muted-foreground">{REP_TITLES[rep.id] || 'Level 2'}</p>
                                 </div>
                             </div>
                         </TableCell>
