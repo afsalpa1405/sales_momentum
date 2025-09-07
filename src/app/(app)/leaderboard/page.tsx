@@ -11,8 +11,8 @@ export default function LeaderboardPage() {
     return (
         <div className="space-y-6">
              <div>
-                <h1 className="text-3xl font-bold tracking-tight">Team Leaderboard</h1>
-                <p className="text-muted-foreground">See who's leading the pack this week.</p>
+                <h1 className="text-3xl font-bold tracking-tight">Rankings & Recognition</h1>
+                <p className="text-muted-foreground">See who's leading the pack and earning achievements.</p>
             </div>
             <Card>
                 <CardHeader>

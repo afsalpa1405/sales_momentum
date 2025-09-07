@@ -65,7 +65,7 @@ export function ManagerDashboard() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
             <div>
-                <CardTitle>Team Leaderboard</CardTitle>
+                <CardTitle>Team Rankings</CardTitle>
                 <CardDescription>Top performers this week.</CardDescription>
             </div>
             <Button asChild variant="outline">

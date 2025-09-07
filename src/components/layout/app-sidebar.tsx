@@ -21,7 +21,7 @@ import { Button } from '../ui/button';
 const managerNav = [
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Goals', href: '/goals', icon: Trophy },
-  { name: 'Leaderboard', href: '/leaderboard', icon: Users },
+  { name: 'Rankings & Recognition', href: '/leaderboard', icon: Trophy },
   { name: 'Analytics', href: '/analytics', icon: BarChart4 },
   { name: 'Settings', href: '/settings', icon: Settings },
 ];
@@ -29,7 +29,7 @@ const managerNav = [
 const repNav = [
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Projects', href: '/projects', icon: Briefcase },
-  { name: 'Leaderboard', href: '/leaderboard', icon: Users },
+  { name: 'Rankings & Recognition', href: '/leaderboard', icon: Trophy },
 ];
 
 export function AppSidebar() {
