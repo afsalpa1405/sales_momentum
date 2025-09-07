@@ -9,10 +9,7 @@ export const MOCK_USERS: User[] = [
 ];
 
 export const MOCK_GOALS: Goal[] = [
-  // Alex's Goals (Business Development)
-  { id: 'goal-1', title: 'Discovery Calls', target: 20, current: 15, repId: 'user-2', streak: 3 },
-  { id: 'goal-2', title: 'Prospecting Emails', target: 100, current: 85, repId: 'user-2', streak: 2 },
-  { id: 'goal-3', title: 'Qualified Opportunities', target: 5, current: 4, repId: 'user-2', streak: 1 },
+  // Alex's Goals (Business Development) are now in bd-data.ts
   // Maria's Goals (Sales)
   { id: 'goal-4', title: 'Proposals Sent', target: 8, current: 6, repId: 'user-3', streak: 5 },
   { id: 'goal-5', title: 'Follow-ups', target: 25, current: 25, repId: 'user-3', streak: 4 },
@@ -39,6 +36,14 @@ export const MOCK_PROJECTS: Project[] = [
     status: 'On Track',
     nextAction: 'Research their current pump systems.',
     nudge: "Let's go into the discovery call armed with knowledge.",
+  },
+   {
+    id: 'proj-7',
+    repId: 'user-2',
+    name: 'Titan Industrial Automation Upgrade',
+    status: 'On Track',
+    nextAction: 'Identify key decision-makers in the engineering department.',
+    nudge: 'This is a major opportunity; early engagement is critical.',
   },
   // Maria's Projects (Closing)
   {
