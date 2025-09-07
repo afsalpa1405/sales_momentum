@@ -1,5 +1,6 @@
+
 'use client';
-import type { BD_KPI, BD_Project, BD_Stakeholder, User } from '@/types';
+import type { BD_KPI, BD_Project, BD_Stakeholder, User, Project as RepProject } from '@/types';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -8,12 +9,15 @@ import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
-import { Award, Briefcase, FilePlus, Flame, PlusCircle, UserPlus, Upload } from 'lucide-react';
+import { Flame, PlusCircle, UserPlus } from 'lucide-react';
 import Image from 'next/image';
 import { useMemo, useState } from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '../ui/dialog';
 import { Label } from '../ui/label';
 import { Input } from '../ui/input';
+import { ProjectsPanel } from '../projects/projects-panel';
+import Link from 'next/link';
+import { MOCK_PROJECTS } from '@/lib/data';
 
 interface BusinessDevelopmentDashboardProps {
     user: User;
@@ -69,6 +73,8 @@ export function BusinessDevelopmentDashboard({ user, kpis, projects: initialProj
     const projectStakeholders = useMemo(() => {
         return stakeholders.filter(s => s.projectId === selectedProject);
     }, [selectedProject, stakeholders]);
+
+    const repProjects: RepProject[] = MOCK_PROJECTS.filter(p => p.repId === user.id);
     
     return (
         <div className="space-y-8">
@@ -108,7 +114,7 @@ export function BusinessDevelopmentDashboard({ user, kpis, projects: initialProj
                             </ul>
                         </div>
                         <div>
-                            <h3 className="font-semibold text_lg mb-2">Motivations</h3>
+                            <h3 className="font-semibold text-lg mb-2">Motivations</h3>
                             <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
                                 <li>Being seen as a strategic expert in his field.</li>
                                 <li>Uncovering a major new project before the competition.</li>
@@ -175,6 +181,23 @@ export function BusinessDevelopmentDashboard({ user, kpis, projects: initialProj
                 </CardContent>
             </Card>
 
+            <Card>
+                <CardHeader>
+                    <div className='flex items-center justify-between'>
+                        <div>
+                            <CardTitle>Live Projects</CardTitle>
+                            <CardDescription>A high-level overview of your active projects.</CardDescription>
+                        </div>
+                        <Button asChild variant="outline">
+                            <Link href="/projects">Manage Projects</Link>
+                        </Button>
+                    </div>
+                </CardHeader>
+                <CardContent>
+                    <ProjectsPanel projects={repProjects} />
+                </CardContent>
+            </Card>
+
             {/* Stakeholder Heat Map */}
             <Card>
                 <CardHeader>
@@ -219,27 +242,6 @@ export function BusinessDevelopmentDashboard({ user, kpis, projects: initialProj
                                 ))}
                             </SelectContent>
                         </Select>
-                        <Button variant="outline" size="icon"><Upload className="h-4 w-4" /></Button>
-                        <Dialog>
-                            <DialogTrigger asChild>
-                                <Button variant="outline" size="icon"><FilePlus className="h-4 w-4" /></Button>
-                            </DialogTrigger>
-                            <DialogContent>
-                                <DialogHeader>
-                                    <DialogTitle>Add New Project</DialogTitle>
-                                    <DialogDescription>Manually add a new project to track.</DialogDescription>
-                                </DialogHeader>
-                                <div className="grid gap-4 py-4">
-                                    <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="project-name" className="text-right">Project Name</Label>
-                                        <Input id="project-name" className="col-span-3" />
-                                    </div>
-                                </div>
-                                <DialogFooter>
-                                    <Button type="submit">Save Project</Button>
-                                </DialogFooter>
-                            </DialogContent>
-                        </Dialog>
                     </div>
                 </CardHeader>
                 <CardContent>
