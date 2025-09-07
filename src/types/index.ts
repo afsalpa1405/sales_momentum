@@ -42,3 +42,34 @@ export interface Project {
   nextAction: string;
   nudge: string;
 }
+
+
+// Business Development Specific Types
+export interface BD_KPI {
+    id: string;
+    title: string;
+    target: number;
+    current: number;
+    streak: number;
+    kpiArea: 'Market Penetration' | 'Engagement' | 'Opportunity Generation' | 'Pipeline Contribution';
+}
+
+export interface BD_Project {
+    id: string;
+    name: string;
+}
+
+export interface BD_Stakeholder {
+    id: string;
+    name: string;
+    role: string;
+    avatarUrl: string;
+    projectId: string;
+    ratings: {
+        LevelOfSupport: 'Advocate' | 'Supporter' | 'Neutral' | 'Detractor';
+        StrategicImportance: 'Critical' | 'Important' | 'Not Critical';
+        RiskLevel: 'High' | 'Moderate' | 'Low';
+        EngagementPriority: 'Focused' | 'Regular' | 'Low';
+        ProjectImpact: 'Substantial' | 'Significant' | 'Low';
+    };
+}
