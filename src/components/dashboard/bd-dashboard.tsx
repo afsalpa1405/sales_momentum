@@ -8,9 +8,12 @@ import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
-import { Award, Briefcase, Flame, PlusCircle, TrendingUp } from 'lucide-react';
+import { Award, Briefcase, FilePlus, Flame, PlusCircle, UserPlus, Upload } from 'lucide-react';
 import Image from 'next/image';
 import { useMemo, useState } from 'react';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '../ui/dialog';
+import { Label } from '../ui/label';
+import { Input } from '../ui/input';
 
 interface BusinessDevelopmentDashboardProps {
     user: User;
@@ -49,7 +52,10 @@ const HEATMAP_COLORS = {
 };
 
 
-export function BusinessDevelopmentDashboard({ user, kpis, projects, stakeholders }: BusinessDevelopmentDashboardProps) {
+export function BusinessDevelopmentDashboard({ user, kpis, projects: initialProjects, stakeholders: initialStakeholders }: BusinessDevelopmentDashboardProps) {
+    const [projects, setProjects] = useState(initialProjects);
+    const [stakeholders, setStakeholders] = useState(initialStakeholders);
+
     const [selectedProject, setSelectedProject] = useState(projects[0].id);
 
     const momentumScore = useMemo(() => {
@@ -171,21 +177,70 @@ export function BusinessDevelopmentDashboard({ user, kpis, projects, stakeholder
 
             {/* Stakeholder Heat Map */}
             <Card>
-                <CardHeader className="flex flex-row items-start justify-between">
-                    <div>
-                        <CardTitle>Stakeholder Assessment Heat Map</CardTitle>
-                        <CardDescription>Visual analysis of key stakeholders for a selected project.</CardDescription>
+                <CardHeader>
+                    <div className="flex items-center justify-between">
+                         <div>
+                            <CardTitle>Stakeholder Assessment Heat Map</CardTitle>
+                            <CardDescription>Visual analysis of key stakeholders for a selected project.</CardDescription>
+                        </div>
+                         <Dialog>
+                            <DialogTrigger asChild>
+                                <Button variant="outline"><UserPlus className="mr-2" />Add Stakeholder</Button>
+                            </DialogTrigger>
+                            <DialogContent>
+                                <DialogHeader>
+                                    <DialogTitle>Add New Stakeholder</DialogTitle>
+                                    <DialogDescription>Manually add a new stakeholder for the selected project.</DialogDescription>
+                                </DialogHeader>
+                                <div className="grid gap-4 py-4">
+                                    <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="stakeholder-name" className="text-right">Name</Label>
+                                        <Input id="stakeholder-name" className="col-span-3" />
+                                    </div>
+                                    <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="stakeholder-role" className="text-right">Role</Label>
+                                        <Input id="stakeholder-role" className="col-span-3" />
+                                    </div>
+                                </div>
+                                <DialogFooter>
+                                    <Button type="submit">Save Stakeholder</Button>
+                                </DialogFooter>
+                            </DialogContent>
+                        </Dialog>
                     </div>
-                     <Select value={selectedProject} onValueChange={setSelectedProject}>
-                        <SelectTrigger className="w-[300px]">
-                            <SelectValue placeholder="Select a project" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {projects.map(p => (
-                                <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
+                     <div className="flex items-center gap-2 mt-4">
+                        <Select value={selectedProject} onValueChange={setSelectedProject}>
+                            <SelectTrigger className="w-[300px]">
+                                <SelectValue placeholder="Select a project" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {projects.map(p => (
+                                    <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                        <Button variant="outline" size="icon"><Upload className="h-4 w-4" /></Button>
+                        <Dialog>
+                            <DialogTrigger asChild>
+                                <Button variant="outline" size="icon"><FilePlus className="h-4 w-4" /></Button>
+                            </DialogTrigger>
+                            <DialogContent>
+                                <DialogHeader>
+                                    <DialogTitle>Add New Project</DialogTitle>
+                                    <DialogDescription>Manually add a new project to track.</DialogDescription>
+                                </DialogHeader>
+                                <div className="grid gap-4 py-4">
+                                    <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="project-name" className="text-right">Project Name</Label>
+                                        <Input id="project-name" className="col-span-3" />
+                                    </div>
+                                </div>
+                                <DialogFooter>
+                                    <Button type="submit">Save Project</Button>
+                                </DialogFooter>
+                            </DialogContent>
+                        </Dialog>
+                    </div>
                 </CardHeader>
                 <CardContent>
                     <Table>
