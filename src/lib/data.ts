@@ -1,5 +1,5 @@
 import type { User, Goal, Badge, UserBadge, Project } from '@/types';
-import { Award, Medal, Star, Trophy, Zap } from 'lucide-react';
+import { Award, Medal, Star, Trophy, Zap, Handshake, Target, Clock, BrainCircuit, BookOpen, Mic } from 'lucide-react';
 
 export const MOCK_USERS: User[] = [
   { id: 'user-1', name: 'Sarah Chen', role: 'manager', avatarUrl: 'https://picsum.photos/100/100?random=1', teamId: 'team-1' },
@@ -83,22 +83,36 @@ export const MOCK_PROJECTS: Project[] = [
 
 
 export const MOCK_BADGES: Badge[] = [
-    { id: 'badge-1', name: 'Call Starter', description: 'Make your first 10 discovery calls', icon: Zap, threshold: 10, goalType: 'Discovery Calls' },
-    { id: 'badge-2', name: 'Proposal Pro', description: 'Send 25 proposals', icon: Medal, threshold: 25, goalType: 'Proposals Sent' },
-    { id: 'badge-3', name: 'Streak Champion', description: 'Maintain a 5-week streak on any goal', icon: Star, threshold: 5, goalType: 'streak' },
-    { id: 'badge-4', name: 'Discovery Master', description: 'Complete 50 discovery calls', icon: Award, threshold: 50, goalType: 'Discovery Calls' },
-    { id: 'badge-5', name: 'Closer\'s Club', description: 'Send 50 proposals', icon: Trophy, threshold: 50, goalType: 'Proposals Sent' },
+    // Core Performance
+    { id: 'badge-1', name: 'Engagement Engine', description: 'Log 50 Meaningful Engagements', icon: Handshake, category: 'Core Performance', threshold: 50, goalType: 'Meaningful Engagements Logged' },
+    { id: 'badge-2', name: 'Opportunity Spotter', description: 'Identify 10 New Opportunities', icon: Target, category: 'Core Performance', threshold: 10, goalType: 'New Project Opportunities Identified' },
+    { id: 'badge-3', name: 'Spec-tacular', description: 'Achieve 10 "Get Specified" Wins', icon: Award, category: 'Core Performance', threshold: 10, goalType: '"Get Specified" Activities' },
+    
+    // Strategic Habits
+    { id: 'badge-4', name: 'CRM Steward', description: 'Maintain a 7-day CRM update streak', icon: Clock, category: 'Strategic Habits', threshold: 7, goalType: 'streak' },
+    { id: 'badge-5', name: 'Market Maven', description: 'Log 10 Competitor Intel Reports', icon: BrainCircuit, category: 'Strategic Habits', threshold: 10, goalType: 'Competitor Intel Reports Logged' },
+    { id: 'badge-6', name: 'Perfect Week', description: 'Hit 100% of all KPIs in 1 week', icon: Star, category: 'Strategic Habits', threshold: 1, goalType: 'perfect_week' },
+    
+    // Professional Development
+    { id: 'badge-7', name: 'Product Pro', description: 'Complete 1 L&D module on a product', icon: BookOpen, category: 'Professional Development', threshold: 1, goalType: 'ld_module' },
+    { id: 'badge-8', name: 'Industry Expert', description: 'Attend an industry webinar/seminar', icon: Mic, category: 'Professional Development', threshold: 1, goalType: 'event' },
+    { id: 'badge-9', name: 'Proposal Pro', description: 'Send 25 proposals', icon: Medal, category: 'Core Performance', threshold: 25, goalType: 'Proposals Sent' },
+    { id: 'badge-10', name: 'Closer\'s Club', description: 'Send 50 proposals', icon: Trophy, category: 'Core Performance', threshold: 50, goalType: 'Proposals Sent' },
 ];
 
 export const MOCK_USER_BADGES: UserBadge[] = [
     { userId: 'user-2', badgeId: 'badge-1', earnedOn: new Date() },
-    { userId: 'user-3', badgeId: 'badge-1', earnedOn: new Date() },
-    { userId: 'user-3', badgeId: 'badge-3', earnedOn: new Date() },
+    { userId: 'user-2', badgeId: 'badge-4', earnedOn: new Date() },
+    { userId: 'user-3', badgeId: 'badge-9', earnedOn: new Date() },
     { userId: 'user-3', badgeId: 'badge-4', earnedOn: new Date() },
+    { userId: 'user-3', badgeId: 'badge-6', earnedOn: new Date() },
+    { userId: 'user-4', badgeId: 'badge-7', earnedOn: new Date() },
 ];
 
 // Function to calculate points for leaderboard
 export const calculatePoints = (repId: string) => {
+    // This is a simplified version of the Momentum Score.
+    // A real implementation would use weighted KPIs.
     const goals = MOCK_GOALS.filter(g => g.repId === repId);
     let points = 0;
     goals.forEach(goal => {
@@ -108,5 +122,17 @@ export const calculatePoints = (repId: string) => {
         }
         points += goal.streak * 50; // 50 points per streak week
     });
+
+    // Add points for BD KPIs for Alex
+    if(repId === 'user-2') {
+        // Since bd-kpis are not in MOCK_GOALS, we add them separately
+        // This is a mock calculation
+        points += 850; 
+    }
+    
+    // Add points for earned badges
+    const earnedBadges = MOCK_USER_BADGES.filter(ub => ub.userId === repId);
+    points += earnedBadges.length * 250; // 250 bonus points per badge
+
     return points;
 };

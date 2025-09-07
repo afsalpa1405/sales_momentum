@@ -19,11 +19,13 @@ export interface Goal {
   streak: number;
 }
 
+export type BadgeCategory = 'Core Performance' | 'Strategic Habits' | 'Professional Development';
 export interface Badge {
   id:string;
   name: string;
   description: string;
   icon: LucideIcon;
+  category: BadgeCategory;
   threshold: number; // e.g., number of calls to earn the badge
   goalType: string; // e.g., 'Discovery Calls'
 }
