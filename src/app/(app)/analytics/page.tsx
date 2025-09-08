@@ -46,7 +46,7 @@ export default function AnalyticsPage() {
                     <CardTitle>Full Funnel Velocity</CardTitle>
                     <CardDescription>High-level view of the entire sales pipeline to identify bottlenecks.</CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="pt-4">
                    <FunnelChart />
                 </CardContent>
             </Card>

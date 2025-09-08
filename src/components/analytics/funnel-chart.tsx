@@ -42,20 +42,22 @@ const chartConfig = {
 
 export function FunnelChart() {
   return (
-    <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-      <ResponsiveContainer width="100%" height={300}>
-        <RechartsFunnelChart data={data} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
-          <Tooltip content={<ChartTooltipContent />} />
-          <Funnel
-            dataKey="value"
-            nameKey="name"
-            isAnimationActive
-          >
-            <LabelList position="right" fill="#000" stroke="none" dataKey="name" className="capitalize" />
-             <LabelList position="center" fill="#fff" stroke="none" dataKey="value" />
-          </Funnel>
-        </RechartsFunnelChart>
-      </ResponsiveContainer>
-    </ChartContainer>
+    <div className="h-[250px] w-full">
+        <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+        <ResponsiveContainer width="100%" height="100%">
+            <RechartsFunnelChart data={data}>
+            <Tooltip content={<ChartTooltipContent />} />
+            <Funnel
+                dataKey="value"
+                nameKey="name"
+                isAnimationActive
+            >
+                <LabelList position="right" fill="hsl(var(--foreground))" stroke="none" dataKey="name" className="capitalize" />
+                <LabelList position="center" fill="hsl(var(--primary-foreground))" stroke="none" dataKey="value" />
+            </Funnel>
+            </RechartsFunnelChart>
+        </ResponsiveContainer>
+        </ChartContainer>
+    </div>
   );
 }
