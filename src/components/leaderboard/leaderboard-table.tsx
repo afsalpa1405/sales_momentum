@@ -31,8 +31,8 @@ const getInitials = (name: string) => {
 
 const REP_TITLES: { [key: string]: string } = {
     'user-2': 'Level 2: BD Professional',
-    'user-3': 'Level 2: Sales Professional',
-    'user-4': 'Level 2: Pre-Sales Pro',
+    'user-3': 'Level 2: Sales Ninja',
+    'user-4': 'Level 2: Pre-Sales ProMax',
 };
 
 

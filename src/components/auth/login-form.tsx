@@ -19,8 +19,8 @@ import type { User } from '@/types';
 const ROLE_MAP: { [key: string]: { title: string; description: string } } = {
     'user-1': { title: 'Manager Login', description: '(Sarah Chen)' }, // Manager
     'user-2': { title: 'Business Development Login', description: '(Alex Reyes)' }, // BD
-    'user-3': { title: 'Sales Login', description: '(Sales Ninja)' }, // Sales
-    'user-4': { title: 'Sales Support Login', description: '(Pre-Sales ProMax)' }, // Support
+    'user-3': { title: 'Sales Login', description: '(Maria Garcia)' }, // Sales
+    'user-4': { title: 'Sales Support Login', description: '(David Lee)' }, // Support
 };
 
 

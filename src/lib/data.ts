@@ -4,8 +4,8 @@ import { Award, Medal, Star, Trophy, Zap, Handshake, Target, Clock, BrainCircuit
 export const MOCK_USERS: User[] = [
   { id: 'user-1', name: 'Sarah Chen', role: 'manager', avatarUrl: 'https://picsum.photos/100/100?random=1', teamId: 'team-1' },
   { id: 'user-2', name: 'Alex Reyes', role: 'rep', avatarUrl: 'https://picsum.photos/100/100?random=2', teamId: 'team-1' },
-  { id: 'user-3', name: 'Sales Ninja', role: 'rep', avatarUrl: 'https://picsum.photos/100/100?random=3', teamId: 'team-1' },
-  { id: 'user-4', name: 'Pre-Sales ProMax', role: 'rep', avatarUrl: 'https://picsum.photos/100/100?random=4', teamId: 'team-1' },
+  { id: 'user-3', name: 'Maria Garcia', role: 'rep', avatarUrl: 'https://picsum.photos/100/100?random=3', teamId: 'team-1' },
+  { id: 'user-4', name: 'David Lee', role: 'rep', avatarUrl: 'https://picsum.photos/100/100?random=4', teamId: 'team-1' },
 ];
 
 export const MOCK_GOALS: Goal[] = [
