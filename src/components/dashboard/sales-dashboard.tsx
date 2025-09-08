@@ -13,26 +13,54 @@ import { cn } from '@/lib/utils';
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '../ui/dialog';
 import { Label } from '../ui/label';
 import { Input } from '../ui/input';
+import { BD_MOCK_PROJECTS, BD_STAKEHOLDERS } from '@/lib/bd-data';
+import { useMemo, useState } from 'react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 
 interface SalesDashboardProps {
     user: User;
     goals: Goal[];
 }
 
-const MOCK_STAKEHOLDERS = [
-     { id: 'stake-1', name: 'John Doe', role: 'Project Manager', deal: 'Triton Industrial Valves', levelOfSupport: 'Advocate' },
-     { id: 'stake-2', name: 'Jane Smith', role: 'Lead Engineer', deal: 'Triton Industrial Valves', levelOfSupport: 'Neutral' },
-     { id: 'stake-3', name: 'Sam Wilson', role: 'Procurement Head', deal: 'Neptune WTP Pumps', levelOfSupport: 'Supporter' },
-]
-
-const supportColors = {
-    Advocate: 'bg-green-500 text-white',
-    Supporter: 'bg-green-300 text-green-900',
-    Neutral: 'bg-gray-300 text-gray-800',
-    Detractor: 'bg-red-400 text-white',
+const HEATMAP_COLORS = {
+    LevelOfSupport: {
+        Advocate: 'bg-green-500 text-white',
+        Supporter: 'bg-green-300 text-green-900',
+        Neutral: 'bg-gray-300 text-gray-800',
+        Detractor: 'bg-red-400 text-white',
+    },
+    StrategicImportance: {
+        Critical: 'bg-red-500 text-white',
+        Important: 'bg-yellow-400 text-yellow-900',
+        'Not Critical': 'bg-gray-300 text-gray-800',
+    },
+    RiskLevel: {
+        High: 'bg-red-500 text-white',
+        Moderate: 'bg-orange-400 text-orange-900',
+        Low: 'bg-green-300 text-green-900',
+    },
+    EngagementPriority: {
+        Focused: 'bg-purple-500 text-white',
+        Regular: 'bg-blue-300 text-blue-900',
+        Low: 'bg-gray-300 text-gray-800',
+    },
+    ProjectImpact: {
+        Substantial: 'bg-teal-500 text-white',
+        Significant: 'bg-teal-300 text-teal-900',
+        Low: 'bg-gray-300 text-gray-800',
+    },
 };
 
+
 export function SalesDashboard({ user, goals }: SalesDashboardProps) {
+    const [projects, setProjects] = useState(BD_MOCK_PROJECTS);
+    const [stakeholders, setStakeholders] = useState(BD_STAKEHOLDERS);
+
+    const [selectedProject, setSelectedProject] = useState(projects[0].id);
+
+    const projectStakeholders = useMemo(() => {
+        return stakeholders.filter(s => s.projectId === selectedProject);
+    }, [selectedProject, stakeholders]);
     
     return (
         <div className="space-y-8">
@@ -133,21 +161,22 @@ export function SalesDashboard({ user, goals }: SalesDashboardProps) {
                 </CardContent>
             </Card>
 
-            {/* Stakeholder Map */}
-             <Card>
+            {/* Stakeholder Heat Map */}
+            <Card>
                 <CardHeader>
-                     <div className="flex items-center justify-between">
-                        <div>
-                           <CardTitle>Deal Stakeholder Map</CardTitle>
-                           <CardDescription>Key influencers in your active deals.</CardDescription>
+                    <div className="flex items-center justify-between">
+                         <div>
+                            <CardTitle>Stakeholder Assessment Heat Map</CardTitle>
+                            <CardDescription>Visual analysis of key stakeholders for a selected project.</CardDescription>
                         </div>
-                        <Dialog>
+                         <Dialog>
                             <DialogTrigger asChild>
                                 <Button variant="outline"><UserPlus className="mr-2" />Add Stakeholder</Button>
                             </DialogTrigger>
                             <DialogContent>
                                 <DialogHeader>
                                     <DialogTitle>Add New Stakeholder</DialogTitle>
+                                    <DialogDescription>Manually add a new stakeholder for the selected project.</DialogDescription>
                                 </DialogHeader>
                                 <div className="grid gap-4 py-4">
                                     <div className="grid grid-cols-4 items-center gap-4">
@@ -165,23 +194,38 @@ export function SalesDashboard({ user, goals }: SalesDashboardProps) {
                             </DialogContent>
                         </Dialog>
                     </div>
+                     <div className="flex items-center gap-2 mt-4">
+                        <Select value={selectedProject} onValueChange={setSelectedProject}>
+                            <SelectTrigger className="w-[300px]">
+                                <SelectValue placeholder="Select a project" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {projects.map(p => (
+                                    <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
                 </CardHeader>
                 <CardContent>
                     <Table>
                         <TableHeader>
                             <TableRow>
                                 <TableHead>Stakeholder</TableHead>
-                                <TableHead>Deal</TableHead>
-                                <TableHead className="text-center">Level of Support</TableHead>
+                                <TableHead className="text-center">Support</TableHead>
+                                <TableHead className="text-center">Importance</TableHead>
+                                <TableHead className="text-center">Risk Level</TableHead>
+                                <TableHead className="text-center">Engagement Priority</TableHead>
+                                <TableHead className="text-center">Project Impact</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {MOCK_STAKEHOLDERS.map(stakeholder => (
+                            {projectStakeholders.map(stakeholder => (
                                 <TableRow key={stakeholder.id}>
                                     <TableCell className="font-medium">
                                         <div className='flex items-center gap-2'>
-                                             <Avatar className="h-8 w-8">
-                                                <AvatarImage src={`https://picsum.photos/100/100?random=${stakeholder.id}`} alt={stakeholder.name} data-ai-hint="person" />
+                                            <Avatar className="h-8 w-8">
+                                                <AvatarImage src={stakeholder.avatarUrl} alt={stakeholder.name} data-ai-hint="person" />
                                                 <AvatarFallback>{stakeholder.name.split(' ').map(n=>n[0]).join('')}</AvatarFallback>
                                             </Avatar>
                                             <div>
@@ -190,9 +234,20 @@ export function SalesDashboard({ user, goals }: SalesDashboardProps) {
                                             </div>
                                         </div>
                                     </TableCell>
-                                    <TableCell>{stakeholder.deal}</TableCell>
                                     <TableCell className="text-center">
-                                        <Badge variant="outline" className={cn("font-semibold", supportColors[stakeholder.levelOfSupport as keyof typeof supportColors])}>{stakeholder.levelOfSupport}</Badge>
+                                        <Badge variant="outline" className={cn("font-semibold", HEATMAP_COLORS.LevelOfSupport[stakeholder.ratings.LevelOfSupport])}>{stakeholder.ratings.LevelOfSupport}</Badge>
+                                    </TableCell>
+                                    <TableCell className="text-center">
+                                        <Badge variant="outline" className={cn("font-semibold", HEATMAP_COLORS.StrategicImportance[stakeholder.ratings.StrategicImportance])}>{stakeholder.ratings.StrategicImportance}</Badge>
+                                    </TableCell>
+                                    <TableCell className="text-center">
+                                        <Badge variant="outline" className={cn("font-semibold", HEATMAP_COLORS.RiskLevel[stakeholder.ratings.RiskLevel])}>{stakeholder.ratings.RiskLevel}</Badge>
+                                    </TableCell>
+                                    <TableCell className="text-center">
+                                        <Badge variant="outline" className={cn("font-semibold", HEATMAP_COLORS.EngagementPriority[stakeholder.ratings.EngagementPriority])}>{stakeholder.ratings.EngagementPriority}</Badge>
+                                    </TableCell>
+                                    <TableCell className="text-center">
+                                        <Badge variant="outline" className={cn("font-semibold", HEATMAP_COLORS.ProjectImpact[stakeholder.ratings.ProjectImpact])}>{stakeholder.ratings.ProjectImpact}</Badge>
                                     </TableCell>
                                 </TableRow>
                             ))}
@@ -204,3 +259,5 @@ export function SalesDashboard({ user, goals }: SalesDashboardProps) {
         </div>
     );
 }
+
+    
