@@ -51,7 +51,7 @@ export function FunnelChart() {
             nameKey="name"
             isAnimationActive
           >
-            <LabelList position="right" fill="#000" stroke="none" dataKey="name" />
+            <LabelList position="right" fill="#000" stroke="none" dataKey="name" className="capitalize" />
              <LabelList position="center" fill="#fff" stroke="none" dataKey="value" />
           </Funnel>
         </RechartsFunnelChart>
