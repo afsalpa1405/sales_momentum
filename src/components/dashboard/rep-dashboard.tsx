@@ -16,6 +16,8 @@ import {
 } from '@/components/ui/dialog';
 import { BD_MOCK_PROJECTS, BD_STAKEHOLDERS, MOCK_BD_KPIS } from '@/lib/bd-data';
 import { BusinessDevelopmentDashboard } from './bd-dashboard';
+import { SalesDashboard } from './sales-dashboard';
+import { PreSalesDashboard } from './pre-sales-dashboard';
 
 export function RepDashboard() {
   const { user } = useUser();
@@ -25,12 +27,18 @@ export function RepDashboard() {
     return null;
   }
 
-  // Route to the specialized BD dashboard for Alex Reyes
+  // Route to the specialized dashboards for each rep
   if (user.id === 'user-2') {
     return <BusinessDevelopmentDashboard user={user} kpis={MOCK_BD_KPIS} projects={BD_MOCK_PROJECTS} stakeholders={BD_STAKEHOLDERS} />;
   }
+  if (user.id === 'user-3') {
+    return <SalesDashboard user={user} goals={repGoals} />;
+  }
+   if (user.id === 'user-4') {
+    return <PreSalesDashboard user={user} goals={repGoals} />;
+  }
 
-  // Existing dashboard for other reps (Maria, David)
+  // Fallback generic dashboard
   return (
     <div className="flex flex-col gap-8">
       <div className="flex justify-between items-center">
