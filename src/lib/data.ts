@@ -9,7 +9,10 @@ export const MOCK_USERS: User[] = [
 ];
 
 export const MOCK_GOALS: Goal[] = [
-  // Alex's Goals (Business Development) are now in bd-data.ts
+  // Alex's Goals (Business Development)
+  { id: 'goal-1', title: 'New Key Accounts Identified', target: 5, current: 4, repId: 'user-2', streak: 2 },
+  { id: 'goal-2', title: 'Meaningful Engagements', target: 10, current: 8, repId: 'user-2', streak: 5 },
+  { id: 'goal-3', title: 'New Project Opportunities', target: 2, current: 2, repId: 'user-2', streak: 4 },
   // Maria's Goals (Sales)
   { id: 'goal-4', title: 'Proposals Sent', target: 8, current: 6, repId: 'user-3', streak: 5 },
   { id: 'goal-5', title: 'Follow-ups', target: 25, current: 25, repId: 'user-3', streak: 4 },
