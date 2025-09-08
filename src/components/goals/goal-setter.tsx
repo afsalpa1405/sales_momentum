@@ -19,6 +19,7 @@ import { Input } from '../ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import type { Goal } from '@/types';
 import { useToast } from '@/hooks/use-toast';
+import { Progress } from '../ui/progress';
 
 const reps = MOCK_USERS.filter(u => u.role === 'rep');
 
@@ -132,16 +133,22 @@ export function GoalSetter() {
                     {reps.map(rep => (
                         <div key={rep.id}>
                             <h3 className="text-lg font-semibold mb-2">{rep.name}</h3>
-                            <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
+                            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                             {goals.filter(g => g.repId === rep.id).map(goal => (
-                                <div key={goal.id} className="p-4 border rounded-lg flex justify-between items-center bg-muted/50">
-                                    <div>
-                                        <p className="font-medium">{goal.title}</p>
-                                        <p className="text-sm text-muted-foreground">Target: {goal.target}</p>
+                                <div key={goal.id} className="p-4 border rounded-lg flex flex-col gap-2 bg-muted/50">
+                                    <div className="flex justify-between items-start">
+                                        <p className="font-medium pr-2">{goal.title}</p>
+                                        <Button variant="ghost" size="icon" className="h-7 w-7 flex-shrink-0" onClick={() => openEditDialog(goal)}>
+                                            <Edit className="h-4 w-4" />
+                                        </Button>
                                     </div>
-                                    <Button variant="ghost" size="icon" onClick={() => openEditDialog(goal)}>
-                                        <Edit className="h-4 w-4" />
-                                    </Button>
+                                    <div>
+                                        <div className="flex justify-between items-baseline">
+                                            <p className="text-sm text-muted-foreground">Progress</p>
+                                            <p className="text-sm font-semibold">{goal.current} <span className="text-muted-foreground">/ {goal.target}</span></p>
+                                        </div>
+                                        <Progress value={(goal.current / goal.target) * 100} className="h-2 mt-1" />
+                                    </div>
                                 </div>
                             ))}
                             </div>
