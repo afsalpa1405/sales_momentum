@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from 'recharts';
@@ -6,36 +7,25 @@ import {
   ChartTooltip,
   ChartTooltipContent,
   ChartConfig,
-  ChartLegend,
-  ChartLegendContent
 } from '@/components/ui/chart';
 
 const chartData = [
-  { activityLevel: '0-2 Proposals', dealsClosed: 3, fill: "var(--color-low)" },
-  { activityLevel: '3-5 Proposals', dealsClosed: 7, fill: "var(--color-medium)" },
-  { activityLevel: '6-9 Proposals', dealsClosed: 11, fill: "var(--color-high)" },
-  { activityLevel: '10+ Proposals', dealsClosed: 15, fill: "var(--color-pro)" },
+    { month: 'Jan', proposals: 45, closed: 5 },
+    { month: 'Feb', proposals: 52, closed: 7 },
+    { month: 'Mar', proposals: 60, closed: 9 },
+    { month: 'Apr', proposals: 55, closed: 8 },
+    { month: 'May', proposals: 65, closed: 11 },
+    { month: 'Jun', proposals: 70, closed: 12 },
 ];
 
 const chartConfig = {
-  dealsClosed: {
+  proposals: {
+    label: 'Proposals Sent',
+    color: 'hsl(var(--chart-1))',
+  },
+  closed: {
     label: 'Deals Closed',
-  },
-  low: {
-    label: "Low Activity",
-    color: "hsl(var(--chart-1))",
-  },
-  medium: {
-    label: "Medium Activity",
-    color: "hsl(var(--chart-2))",
-  },
-  high: {
-    label: "High Activity",
-    color: "hsl(var(--chart-3))",
-  },
-  pro: {
-    label: "Pro Activity",
-    color: "hsl(var(--primary))",
+    color: 'hsl(var(--chart-2))',
   },
 } satisfies ChartConfig;
 
@@ -46,15 +36,15 @@ export function ActivityChart() {
         <BarChart data={chartData} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
           <CartesianGrid vertical={false} />
           <XAxis
-            dataKey="activityLevel"
+            dataKey="month"
             tickLine={false}
             tickMargin={10}
             axisLine={false}
           />
           <YAxis />
           <ChartTooltip content={<ChartTooltipContent />} />
-          <ChartLegend content={<ChartLegendContent />} />
-          <Bar dataKey="dealsClosed" radius={4} />
+          <Bar dataKey="proposals" fill="var(--color-proposals)" radius={4} />
+          <Bar dataKey="closed" fill="var(--color-closed)" radius={4} />
         </BarChart>
       </ResponsiveContainer>
     </ChartContainer>

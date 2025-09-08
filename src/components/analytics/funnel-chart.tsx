@@ -1,0 +1,61 @@
+
+'use client';
+
+import { Funnel, FunnelChart as RechartsFunnelChart, LabelList, ResponsiveContainer, Tooltip } from 'recharts';
+import { ChartContainer, ChartTooltipContent, ChartConfig } from '@/components/ui/chart';
+
+
+const data = [
+  { value: 120, name: 'New Leads Identified', fill: 'hsl(var(--chart-1))' },
+  { value: 98, name: 'Leads Qualified', fill: 'hsl(var(--chart-2))' },
+  { value: 75, name: 'Opportunities Created', fill: 'hsl(var(--chart-3))' },
+  { value: 60, name: 'Proposals Sent', fill: 'hsl(var(--chart-4))' },
+  { value: 45, name: 'Deals Won', fill: 'hsl(var(--chart-5))' },
+]
+
+const chartConfig = {
+  value: {
+    label: 'Count',
+  },
+  'New Leads Identified': {
+    label: 'New Leads Identified',
+    color: 'hsl(var(--chart-1))',
+  },
+  'Leads Qualified': {
+    label: 'Leads Qualified',
+    color: 'hsl(var(--chart-2))',
+  },
+  'Opportunities Created': {
+    label: 'Opportunities Created',
+    color: 'hsl(var(--chart-3))',
+  },
+  'Proposals Sent': {
+    label: 'Proposals Sent',
+    color: 'hsl(var(--chart-4))',
+  },
+  'Deals Won': {
+    label: 'Deals Won',
+    color: 'hsl(var(--chart-5))',
+  },
+} satisfies ChartConfig
+
+
+export function FunnelChart() {
+  return (
+    <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+      <ResponsiveContainer width="100%" height={300}>
+        <RechartsFunnelChart data={data} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+          <Tooltip content={<ChartTooltipContent />} />
+          <Funnel
+            dataKey="value"
+            nameKey="name"
+            isAnimationActive
+          >
+            <LabelList position="right" fill="#000" stroke="none" dataKey="name" />
+             <LabelList position="center" fill="#fff" stroke="none" dataKey="value" />
+          </Funnel>
+        </RechartsFunnelChart>
+      </ResponsiveContainer>
+    </ChartContainer>
+  );
+}
